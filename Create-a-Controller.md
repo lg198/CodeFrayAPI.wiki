@@ -75,4 +75,4 @@ Now we're in business. Let's make those golems move!
 
 Check out your Controller class. You will see that it overrides one method, `public void onRound(Golem g)`. For every round, for every golem on your team, this method is invoked with an interface to the golem passed as a parameter. Use this golem object for the current round only - if you store the object in a variable and attempt to cheat by calling its methods in a later round, not only will that not work, but you will automatically lose the game! Check out the rules on [the CodeFray wiki](https://github.com/lg198/CodeFray/wiki/Rules).
 
-Look at 
+To get a sense of what you can do with a golem, look at the `Golem`, `GolemInfo`, and `Game` interfaces. Those methods are available for your use via the `Golem` instance passed in the `onRound` method. Also, observe the `GolemType` enum. It contains the different types of golems and specifies their qualities. Be familiar with their restrictions; your code will need to know how many moves or shots a golem can use per round.
