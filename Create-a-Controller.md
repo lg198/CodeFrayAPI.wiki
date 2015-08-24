@@ -12,11 +12,11 @@ If all goes well, the version of git should be printed.
 
 Next, you should create a project in your IDE in which the API will reside. If you are using IntelliJ IDEA, I recommend creating a new module within your Controllers project. The IDE should create a `src` directory where the API source should reside. Navigate to that directory in File Explorer (Windows) or Finder (Mac).
 
-Next, download the CodeFrayAPI installer [for Windows](https://copy.com/yqPpHAbZUirslA2W/?download=1). Place the installer in the `src` folder your IDE created, and run it (on Windows, a command line window will appear. I don't know what happens on Mac. You might need to run it from the Terminal). If all goes well, you should get a message stating that the CodeFrayAPI was installed successfully. You may now remove the installer from the folder.
+Next, download the CodeFrayAPI installer [for Windows](https://copy.com/yqPpHAbZUirslA2W/?download=1). Place the installer in the `src` folder your IDE created, and run it (on Windows, a command line window will appear. I don't know what happens on Mac. You might need to run it from the Terminal). If all goes well, you should get a message stating that the CodeFrayAPI was installed successfully. Keep the installer handy somewhere.
 
 ## Updating the API
 
-Occasionally, the API may have updates. The easiest way to deal with updates is to download the CodeFrayAPI updater (not currently available, link will appear here) and put it in the `src` directory I keep mentioning. When an update is announced, run the updater in the same way you ran the installer. If all goes well, the update will occur smoothly.
+Occasionally, the API may have updates. The easiest way to deal with updates is to delete the `src` directory, recreate it, then re-run the installer. It won't take very long and it won't need to happen very often, however if there is an update released it is important that you install it... otherwise, your controller may not work!
 
 ## Create the Controller
 
