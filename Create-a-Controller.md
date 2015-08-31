@@ -4,7 +4,7 @@ This guide is meant to be an all-inclusive mini-tutorial explaining how to write
 
 ## Obtaining the API
 
-The easiest way to use the API is via the installer. To use the installer, you first must install Git. You can find it [here](https://git-scm.com/downloads). After setup is complete, open your system's terminal (cmd on windows, Terminal on mac). Enter the following (type it and press enter. Don't type the '$ ', it's meant to mark lines):
+The easiest way to use the API is via the installer. To use the installer, you first must install Git. You can find it [here](https://git-scm.com/downloads). After setup is complete, open your system's terminal (cmd on windows, Terminal on mac). If you are on Mac and the terminal is blocked, download and run [this](https://www.iterm2.com/). Enter the following (type it and press enter. Don't type the '$ ', it's meant to mark lines):
 
     $ git version
 
