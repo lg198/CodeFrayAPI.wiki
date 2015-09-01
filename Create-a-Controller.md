@@ -4,10 +4,10 @@ This guide is meant to be an all-inclusive mini-tutorial explaining how to write
 
 ## Obtaining the API
 
-The easiest way to use the API is via the installer. To use the installer, you first must install Git. You can find it [here](https://git-scm.com/downloads). After setup is complete, open your system's terminal (cmd on windows, Terminal on mac). If you are on Mac and the terminal is blocked, download and run [this](https://www.iterm2.com/). Enter the following (type it and press enter. Don't type the '$ ', it's meant to mark lines):
-
-    $ git version
-
+The easiest way to use the API is via the installer. To use the installer, you first must install Git. You can find it [here](https://git-scm.com/downloads) if you are on a computer that does not block installing packages. If your computer doesn't let you install Git, and you are on a Mac, open a terminal (more on how to get one later) and type 'git' without the quotes, and confirm that you want to install the XCode tool. After setup is complete, open your system's terminal (cmd on windows, Terminal on mac). If you are on Mac and the terminal is blocked, download and run [this](https://www.iterm2.com/). Enter the following (type it and press enter. Don't type the '$ ', it's meant to mark lines):
+```
+$ git version
+```
 If all goes well, the version of git should be printed.
 
 Next, you should create a project in your IDE in which the API will reside. If you are using IntelliJ IDEA, I recommend creating a new module within your Controllers project. The IDE should create a `src` directory where the API source should reside. Navigate to that directory in File Explorer (Windows) or Finder (Mac).
