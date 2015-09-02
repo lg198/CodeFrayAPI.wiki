@@ -13,7 +13,10 @@ If all goes well, the version of git should be printed.
 Next, you should create a project in your IDE in which the API will reside. If you are using IntelliJ IDEA, I recommend creating a new module within the project you plan to use when creating your Controllers. The IDE should create a `src` directory where the API source should reside. Navigate to that directory in File Explorer (Windows) or Finder (Mac).
 
 Next, download the [CodeFrayAPI installer](https://github.com/lg198/CodeFrayInstaller/releases/latest). Place the installer in the `src` folder your IDE created, and run it via a terminal. To do that, first navigate to your src file:
-```
+```bash
+#For Windows:
+$ cd C:\\This\\is\\the\\path\\to\\src
+#For Mac:
 $ cd /This/is/the/path/to/the/src
 ```
 Then run the installer:
