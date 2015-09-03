@@ -30,7 +30,7 @@ If all goes well, you should get a message stating that the CodeFrayAPI was inst
 
 ## Updating the API
 
-Occasionally, the API may have updates. The easiest way to deal with updates is to delete the `src` directory, recreate it, then re-run the installer. It won't take very long and it won't need to happen very often, however if there is an update released it is important that you install it... otherwise, your controller may not work!
+Occasionally, the API may have updates. Without removing the src folder, run the installer again in the same way you did when you first installed the API. This will install only the updates. I recommend keeping the installer in the src folder at all times.
 
 ## Create the Controller
 
