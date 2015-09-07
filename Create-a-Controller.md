@@ -34,7 +34,7 @@ Occasionally, the API may have updates. Without removing the src folder, run the
 
 ## Create the Controller
 
-All that's left to do is write the controller! You will need to create a project (or module in IntelliJ) in your IDE of choice and configure it to use the CodeFrayAPI as a compile-time library. That step is outside the scope of this tutorial.
+All that's left to do is write the controller! You will need to create a project (or module in IntelliJ) in your IDE of choice and configure it to use the CodeFrayAPI as a compile-time library (but do not export the API with your JAR). That step is outside the scope of this tutorial.
 
 Once everything's linked, create your controller class! Create a new class that implements `GolemController`:
 
