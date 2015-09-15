@@ -94,3 +94,7 @@ To get a sense of what you can do with a golem, look at the `Golem`, `GolemInfo`
 ## Testing the Controller
 
 It is important to test your controller! You'll want to catch bugs so they aren't present in a match. Make sure you build your Controller and export it as a jarfile! To test, launch the CodeFray application. For one of the teams, select an included controller to play against. In the other, browse and find your Controller jar. Then browse to the map you wish to use, or create your own. Finally, start the game and observe! For detailed "what exactly just happened?!" debugging, consult the logs taken in every game. They contain detailed information about everything that occurs during the game.
+
+## Saving Your Controller
+
+If you plan to work on your controller from more than one computer, I highly recommend using version control (considering you already downloaded and installed Git). Don't use GitHub, however, because all free repositories are public, and you can't let competitors see your code! Use BitBucket instead (http://bitbucket.com), where you can create unlimited _private_ Git repositories! For more information about using Git, Google it! Just make sure you initialize your repository in an empty folder (so remove all your code first, then initialize, then paste it back if you must).
