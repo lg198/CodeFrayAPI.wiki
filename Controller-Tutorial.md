@@ -101,8 +101,7 @@ We assign `myTeam` to the team of the first golem that is passed through the `on
 
 ```java
 if (myTeam == Team.RED)
-    otherTeam = Team.BLUE
+    otherTeam = Team.BLUE;
 else
-    otherTeam = Team.RED
-end
+    otherTeam = Team.RED;
 ```
