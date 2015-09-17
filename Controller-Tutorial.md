@@ -189,3 +189,11 @@ private void shootAll(Golem g) {
 Well, wasn't that a short method! Let's look at it!
 
 The method uses some new Java 8 features: streams and lambdas. If you don't know what those are, first read up on [lambdas](http://www.oracle.com/webfolder/technetwork/tutorials/obe/java/Lambda-QuickStart/index.html). For more info about streams, look [here](http://www.drdobbs.com/jvm/lambdas-and-streams-in-java-8-libraries/240166818). Streams allow one to process many items by evaluating them one at a time. `g.search()` returns a java.util.List of `GolemInfo` objects, each of which represent a golem nearby. We don't want to shoot our teammates, so we need to _filter_ our list to include only the golems not on our team. The `filter` method of streams removes items from the stream if the lambda passed to `filter` returns false. Thus, our stream now contains golems of the opposite team. Finally, we want to shoot each golem by passing every `GolemInfo` instance to `g.shoot`.
+
+There is one problem with this method... each type of golem has a maximum number of shots per round. We need to make sure we don't exceed that number. Making that change is very simple - all we do is limit the stream to a certain number of results:
+
+```java
+private void shootAll(Golem g) {
+        g.search().stream().filter(gi -> gi.getTeam() == otherTeam).limit(g.GetShotsLeft()).forEach(gi -> g.shoot(gi));
+}
+```
