@@ -84,12 +84,12 @@ What will we do during initialization? Well, it helps to have two variables of t
 ```java
         public boolean initialized = false;
 
-	public Team myTeam, otherTeam;
+	public Team thisTeam, otherTeam;
 
 	public void onRound(Golem g) {
 		if (!initialized) {
 			
-			myTeam = g.getTeam();
+			thisTeam = g.getTeam();
 			otherTeam = myTeam == Team.RED ? Team.BLUE : Team.RED;
 
 			initialized = true;
@@ -104,4 +104,20 @@ if (myTeam == Team.RED)
     otherTeam = Team.BLUE;
 else
     otherTeam = Team.RED;
+```
+
+## Who's Who?
+Now that we are initialized, we need to control our golems. How will we do that, however, if we have no way of keeping track of what each golem is supposed to be doing? We need to check what kind of golem is being passed, and then act upon it.
+
+You must have a strategy to begin programming the golems. Let's assume a simple strategy: 
+  - If the golem is a runner, it should be going straight for the other flag. Once it reaches the flag, it should hightail it back to the win location
+  - If the golem is an assault golem, it should wander randomly, searching for the other team's golems
+  - If the golem is a defender, it should position itself near the flag and attempt to shoot any golems that approach
+
+Obviously, this strategy can be expanded on greatly. For one, the amount of damage dealt on a golem depends on the distance between the shooter and the victim. Also, this leaves a lot of improvement as far as navigating the game board and detecting walls. However, it is a simple example that can be reflected in one class.
+
+To start, let's check if the golem is a runner. If it is, let's attempt to move the golem closer to the opposing team's flag:
+
+```java
+
 ```
