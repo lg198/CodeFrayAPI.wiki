@@ -119,5 +119,73 @@ Obviously, this strategy can be expanded on greatly. For one, the amount of dama
 To start, let's check if the golem is a runner. If it is, let's attempt to move the golem closer to the opposing team's flag:
 
 ```java
+public boolean initialized = false;
+   
+    public Team thisTeam, otherTeam;
 
+    @Override
+    public void onRound(Golem g) {
+        if (!initialized) {
+            thisTeam = g.getTeam();
+            otherTeam = thisTeam == Team.BLUE ? Team.RED : Team.BLUE;
+            initialized = true;
+        }
+
+        if (g.getType() == GolemType.RUNNER) {
+            onRoundRunner(Golem g);
+        }
+
+    }
+
+    private void onRoundRunner(Golem g) {
+
+    }
+}
 ```
+
+Everything that has to do with controlling a runner will now occur within the onRoundRunner method. Now, let's make the runner move towards the opposing team's flag. We will create a helper method, `attemptMove(Golem g, Direction direct)`, to assist with some primitive pathfinding.
+
+```java
+private void onRoundRunner(Golem g) {
+        if (g.getLocation().equals(g.getGame().getFlagLocation(otherTeam)) || g.isHoldingFlag()) {
+            boolean result;
+            do {
+                result = attemptMove(g, Direction.between(g.getLocation(), g.getGame().getWinLocation(thisTeam)));
+            } while (g.getMovesLeft() > 0 && result);
+            return;
+        }
+        boolean result;
+        do {
+            result = attemptMove(g, g.getFlagDirection(otherTeam));
+        } while (g.getMovesLeft() > 0 && result);
+    }
+
+    private boolean attemptMove(Golem g, Direction direct) {
+        Direction next = direct;
+        do {
+            if (g.canMove(next)) {
+                g.move(next);
+                return true;
+            }
+            next = next.clockwise();
+        } while (direct != next);
+
+        return false;
+    }
+```
+
+First, in the `onRoundRunner` method, we check to see if the golem needs to go back to its win location - i.e. it has the flag and is ready to return to win the game. If it does, we attempt to move towards the win location. We will continue to try to move until we are out of moves or if we can't find any moves. `Direction.between(Point a, Point b)` normalizes the vector between a and b and returns a cardinal direction that most closely represents said vector. After the if statement, we have a similar algorithm: it is simply attempting to move the golem to the other team's flag.
+
+The `attemptMove` method uses a very basic and somewhat questionable algorithm, in which it tries to go in the direction of the flag, but if it can't, it will try _any other direction_, checking each in a clockwise fashion. This is pretty ineffective. In fact, these don't even check if there is another golem or just a wall in front of them. If there's a golem, we should be shooting!
+
+Speaking of which, we should shoot all the surrounding members of the other team, every round. Let's add that in a method!
+
+```java
+private void shootAll(Golem g) {
+        g.search().stream().filter(gi -> gi.getTeam() == otherTeam).forEach(gi -> g.shoot(gi));
+}
+```
+
+Well, wasn't that a short method! Let's look at it!
+
+The method uses some new Java 8 features: streams and lambdas. If you don't know what those are, first read up on [lambdas](http://www.oracle.com/webfolder/technetwork/tutorials/obe/java/Lambda-QuickStart/index.html). For more info about streams, look [here](http://www.drdobbs.com/jvm/lambdas-and-streams-in-java-8-libraries/240166818). Streams allow one to process many items by evaluating them one at a time. `g.search()` returns a java.util.List of `GolemInfo` objects, each of which represent a golem nearby. We don't want to shoot our teammates, so we need to _filter_ our list to include only the golems not on our team. The `filter` method of streams removes items from the stream if the lambda passed to `filter` returns false. Thus, our stream now contains golems of the opposite team. Finally, we want to shoot each golem by passing every `GolemInfo` instance to `g.shoot`.
